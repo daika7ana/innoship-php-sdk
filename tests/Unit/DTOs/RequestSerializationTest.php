@@ -6,7 +6,9 @@ namespace Daika7ana\Innoship\Tests\Unit\DTOs;
 
 use Daika7ana\Innoship\DTOs\Orders\OrderContent;
 use Daika7ana\Innoship\DTOs\Orders\OrderParcelSize;
+use Daika7ana\Innoship\DTOs\Orders\OrderRequest;
 use Daika7ana\Innoship\DTOs\Orders\UpdateParcelsRequest;
+use Daika7ana\Innoship\Enums\Courier;
 use PHPUnit\Framework\TestCase;
 
 class RequestSerializationTest extends TestCase
@@ -41,5 +43,20 @@ class RequestSerializationTest extends TestCase
             'totalWeight' => 2.5,
             'oversizedPackage' => false,
         ], $content->toArray());
+    }
+
+    public function testOrderRequestAcceptsNumericCourierId(): void
+    {
+        $this->assertSame(['courierId' => 47], (new OrderRequest(courierId: 47))->toArray());
+    }
+
+    public function testOrderRequestStillSerializesCourierEnum(): void
+    {
+        $this->assertSame(['courierId' => 'DPD'], (new OrderRequest(courierId: Courier::DPD))->toArray());
+    }
+
+    public function testOrderRequestOmitsNullCourierId(): void
+    {
+        $this->assertSame([], (new OrderRequest())->toArray());
     }
 }

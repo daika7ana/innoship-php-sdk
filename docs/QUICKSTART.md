@@ -19,7 +19,8 @@ $client = Client::create(config: new ClientConfig(apiKey: 'your-api-key'));
 
 `serviceId` selects the Innoship service your account offers; read
 `$rate->serviceId` / `$rate->service` from `getPrices()` to discover the valid
-values. Leave `courierId` null to let Innoship choose the courier.
+values. Leave `courierId` null to let Innoship choose the courier; otherwise pass
+a `Courier` enum case or the numeric id returned by the `locations()` endpoints.
 
 ```php
 use Daika7ana\Innoship\DTOs\Orders\OrderContent;

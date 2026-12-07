@@ -16,10 +16,11 @@ final readonly class OrderRequest implements Arrayable
     /**
      * @param array<string, ?string>|null $customAttributes
      * @param array<string, mixed>|null $dynamicCourierData
+     * @param Courier|int|null $courierId enum case or numeric id from `clientLocations`, both accepted as-is
      */
     public function __construct(
         public ?int $serviceId = null,
-        public ?Courier $courierId = null,
+        public Courier|int|null $courierId = null,
         public ?string $courierShipmentId = null,
         public ?string $courierDispatchId = null,
         public ?string $shipmentDate = null,
